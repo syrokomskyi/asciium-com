@@ -13,3 +13,18 @@
 body {
   font-family: "SiteFont", monospace;
 }
+
+@keyframes heartbeat {
+  0%,
+  50%,
+  100% {
+    transform: scale(1);
+  }
+  25% {
+    transform: scale(1.05);
+  }
+}
+
+#asciiText {
+  animation: heartbeat 2.4s infinite;
+}
