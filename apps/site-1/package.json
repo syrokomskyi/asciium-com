@@ -1,0 +1,26 @@
+{
+  "name": "site-1",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "prebuild": "tsx scripts/generate-assets.ts",
+    "skip-predev": "tsx scripts/generate-assets.ts",
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "astro": "^5.15.2",
+    "thumbhash": "^0.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.16",
+    "@types/node": "^24.9.2",
+    "sharp": "^0.34.4",
+    "tailwindcss": "^4.1.16",
+    "tsx": "^4.20.6",
+    "typescript": "^5.9.3"
+  }
+}
