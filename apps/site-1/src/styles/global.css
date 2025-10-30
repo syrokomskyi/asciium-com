@@ -16,15 +16,30 @@ body {
 
 @keyframes heartbeat {
   0%,
-  50%,
+  20%,
   100% {
-    transform: scale(1);
+    transform: scale(1) translateY(0);
+    opacity: 1;
   }
-  25% {
-    transform: scale(1.05);
+  5% {
+    transform: scale(1.3) translateY(-1px);
+    opacity: 0.5;
+  }
+  10% {
+    transform: scale(1.2) translateY(1px);
+    opacity: 0.8;
+  }
+  15% {
+    transform: scale(1.3) translateY(-1px);
+    opacity: 0.6;
   }
 }
 
 #asciiText {
-  animation: heartbeat 2.4s infinite;
+  animation: heartbeat 3s ease-in-out infinite;
+  animation-timing-function: cubic-bezier(0.3, 0.1, 0.3, 1);
+  /* TODO animation-delay: calc(0.06s * (random() - 0.6)); */
+  animation-delay: 0.06s;
+  transform-origin: center center;
+  will-change: transform;
 }
