@@ -3,8 +3,6 @@
   "type": "module",
   "version": "1.0.0",
   "scripts": {
-    "prebuild": "tsx scripts/generate-assets.ts",
-    "skip-predev": "tsx scripts/generate-assets.ts",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
