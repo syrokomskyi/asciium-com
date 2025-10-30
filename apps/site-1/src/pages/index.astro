@@ -5,15 +5,40 @@ import Layout from "../layouts/Layout.astro";
 <Layout title="ASCIIum">
   <main class="flex items-center justify-center min-h-screen">
     <pre
+      id="asciiText"
       class="text-center font-mono text-lg leading-none">
-
  █████╗  ███████╗  ██████╗ ██╗ ██╗ ██╗   ██╗ ███╗   ███╗
 ██╔══██╗ ██╔════╝ ██╔════╝ ██║ ██║ ██║   ██║ ████╗ ████║
 ███████║ ███████╗ ██║      ██║ ██║ ██║   ██║ ██╔████╔██║
 ██╔══██║ ╚════██║ ██║      ██║ ██║ ██║   ██║ ██║╚██╔╝██║
 ██║  ██║ ███████║ ╚██████╗ ██║ ██║ ╚██████╔╝ ██║ ╚═╝ ██║
 ╚═╝  ╚═╝ ╚══════╝  ╚═════╝ ╚═╝ ╚═╝  ╚═════╝  ╚═╝     ╚═╝
-
     </pre>
   </main>
 </Layout>
+
+<script is:inline>
+  const pre = document.getElementById("asciiText");
+  let text = pre.innerText;
+
+  // replacement characters
+  const chars = "@%&#$*+=-:.!";
+
+  function scrambleText() {
+    const lines = text.split("\n");
+    const scrambledLines = lines.map((line) => {
+      return line
+        .split("")
+        .map((char) =>
+          char === "█" && Math.random() < 0.06
+            ? chars[Math.floor(Math.random() * chars.length)]
+            : char
+        )
+        .join("");
+    });
+    text = scrambledLines.join("\n");
+    pre.innerText = text;
+  }
+
+  setInterval(scrambleText, 600);
+</script>
