@@ -24,20 +24,36 @@ import Layout from "../layouts/Layout.astro";
   // replacement characters
   const chars = "@%&#$*+=-:.!";
 
+  // true: replace █ with chars, false: replace chars with █
+  let direction = true;
+
   function scrambleText() {
     const lines = text.split("\n");
     const scrambledLines = lines.map((line) => {
       return line
         .split("")
-        .map((char) =>
-          char === "█" && Math.random() < 0.06
-            ? chars[Math.floor(Math.random() * chars.length)]
-            : char
-        )
+        .map((char) => {
+          if (direction) {
+            return char === "█" && Math.random() < 0.06
+              ? chars[Math.floor(Math.random() * chars.length)]
+              : char;
+          } else {
+            return chars.includes(char) && Math.random() < 0.06 ? "█" : char;
+          }
+        })
         .join("");
     });
     text = scrambledLines.join("\n");
     pre.innerText = text;
+
+    // if all █ are replaced, switch to backward
+    if (direction && !text.includes("█")) {
+      direction = false;
+    }
+    // if all chars are replaced back, switch to forward
+    else if (!direction && !chars.split("").some((c) => text.includes(c))) {
+      direction = true;
+    }
   }
 
   setInterval(scrambleText, 600);
