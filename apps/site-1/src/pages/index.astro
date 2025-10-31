@@ -5,7 +5,7 @@ import Layout from "../layouts/Layout.astro";
 <Layout title="ASCIIum">
   <main class="flex items-center justify-center min-h-screen">
     <pre
-      id="asciiText"
+      id="ascii-text"
       class="text-center font-mono leading-none text-xs">
  █████╗  ███████╗  ██████╗ ██╗ ██╗ ██╗   ██╗ ███╗   ███╗
 ██╔══██╗ ██╔════╝ ██╔════╝ ██║ ██║ ██║   ██║ ████╗ ████║
@@ -18,7 +18,7 @@ import Layout from "../layouts/Layout.astro";
 </Layout>
 
 <script is:inline>
-  const pre = document.getElementById("asciiText");
+  const pre = document.getElementById("ascii-text");
   let text = pre.innerText;
 
   // replacement characters

@@ -35,7 +35,7 @@ body {
   }
 }
 
-#asciiText {
+#ascii-text {
   animation: heartbeat 3s ease-in-out infinite;
   animation-timing-function: cubic-bezier(0.3, 0.1, 0.3, 1);
   /* TODO animation-delay: calc(0.06s * (random() - 0.6)); */
