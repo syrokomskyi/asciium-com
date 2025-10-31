@@ -20,26 +20,29 @@ body {
   100% {
     transform: scale(1) translateY(0);
     opacity: 1;
+    filter: brightness(1);
   }
   5% {
-    transform: scale(1.3) translateY(-1px);
+    transform: scale(1.3) translateY(-3px);
     opacity: 0.5;
+    filter: brightness(1.4);
   }
   10% {
-    transform: scale(1.2) translateY(1px);
+    transform: scale(1.2) translateY(3px);
     opacity: 0.8;
+    filter: brightness(1.2);
   }
   15% {
-    transform: scale(1.3) translateY(-1px);
+    transform: scale(1.3) translateY(-3px);
     opacity: 0.6;
+    filter: brightness(1.3);
   }
 }
 
 #ascii-text {
-  animation: heartbeat 3s ease-in-out infinite;
-  animation-timing-function: cubic-bezier(0.3, 0.1, 0.3, 1);
-  /* TODO animation-delay: calc(0.06s * (random() - 0.6)); */
-  animation-delay: 0.06s;
+  animation: heartbeat 3s cubic-bezier(0.3, 0.1, 0.3, 1) infinite;
+  /* add in script for live: animation-delay: calc(0.06s * (random() - 0.6)); */
+  animation-delay: 3s;
   transform-origin: center center;
-  will-change: transform;
+  will-change: transform, opacity, filter;
 }
