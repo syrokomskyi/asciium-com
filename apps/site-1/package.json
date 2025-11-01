@@ -7,7 +7,8 @@
     "start": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "size": "powershell -Command \" '{0:N2} MB' -f ((Get-ChildItem .\\dist -Recurse | Measure-Object -Property Length -Sum).Sum / 1MB) \""
   },
   "dependencies": {
     "astro": "^5.15.2",
