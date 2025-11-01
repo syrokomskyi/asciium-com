@@ -4,22 +4,26 @@ import Layout from "../layouts/Layout.astro";
 
 <Layout title="ASCIIum">
   <main class="flex items-center justify-center grow">
-    <pre
+    <div
       id="ascii-text"
-      class="heartbeat text-center font-mono leading-none text-xs">
+      class="heartbeat text-center font-mono leading-none text-xs"
+    >
+    </div>
+  </main>
+</Layout>
+
+<script>
+  import { CountUp } from "countup.js";
+
+  const container = document.getElementById("ascii-text");
+  const text = `
  █████╗  ███████╗  ██████╗ ██╗ ██╗ ██╗   ██╗ ███╗   ███╗
 ██╔══██╗ ██╔════╝ ██╔════╝ ██║ ██║ ██║   ██║ ████╗ ████║
 ███████║ ███████╗ ██║      ██║ ██║ ██║   ██║ ██╔████╔██║
 ██╔══██║ ╚════██║ ██║      ██║ ██║ ██║   ██║ ██║╚██╔╝██║
 ██║  ██║ ███████║ ╚██████╗ ██║ ██║ ╚██████╔╝ ██║ ╚═╝ ██║
 ╚═╝  ╚═╝ ╚══════╝  ╚═════╝ ╚═╝ ╚═╝  ╚═════╝  ╚═╝     ╚═╝
-    </pre>
-  </main>
-</Layout>
-
-<script is:inline>
-  const pre = document.getElementById("ascii-text");
-  let text = pre.innerText;
+`;
 
   // replacement characters
   const chars = "@%&#$*+=-:.!0123456789";
@@ -27,31 +31,54 @@ import Layout from "../layouts/Layout.astro";
   // true: replace █ with chars, false: replace chars with █
   let direction = true;
 
-  function scrambleText() {
+  let charsArray = [];
+
+  function init() {
     const lines = text.split("\n");
-    const scrambledLines = lines.map((line) => {
-      return line
-        .split("")
-        .map((char) => {
-          if (direction) {
-            return char === "█" && Math.random() < 0.06
-              ? chars[Math.floor(Math.random() * chars.length)]
-              : char;
-          } else {
-            return chars.includes(char) && Math.random() < 0.06 ? "█" : char;
-          }
-        })
-        .join("");
+    lines.forEach((line) => {
+      const lineDiv = document.createElement("div");
+      lineDiv.style.whiteSpace = "pre";
+      line.split("").forEach((char) => {
+        const span = document.createElement("span");
+        span.textContent = char;
+        lineDiv.appendChild(span);
+        charsArray.push(span);
+      });
+      container.appendChild(lineDiv);
     });
-    text = scrambledLines.join("\n");
-    pre.innerText = text;
+  }
+
+  init();
+
+  function scrambleText() {
+    charsArray.forEach((span, index) => {
+      const char = span.textContent;
+      if (direction) {
+        if (char === "█" && Math.random() < 0.06) {
+          const newChar = chars[Math.floor(Math.random() * chars.length)];
+          if (/\d/.test(newChar)) {
+            span.textContent = "0";
+            new CountUp(span, parseInt(newChar), { duration: 0.5 }).start();
+          } else {
+            span.textContent = newChar;
+          }
+        }
+      } else {
+        if (chars.includes(char) && Math.random() < 0.06) {
+          span.textContent = "█";
+        }
+      }
+    });
 
     // if all █ are replaced, switch to backward
-    if (direction && !text.includes("█")) {
+    if (direction && charsArray.every((span) => span.textContent !== "█")) {
       direction = false;
     }
     // if all chars are replaced back, switch to forward
-    else if (!direction && !chars.split("").some((c) => text.includes(c))) {
+    else if (
+      !direction &&
+      charsArray.every((span) => !chars.split("").includes(span.textContent))
+    ) {
       direction = true;
     }
   }
