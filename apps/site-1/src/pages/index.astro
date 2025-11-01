@@ -25,6 +25,8 @@ import Layout from "../layouts/Layout.astro";
 ╚═╝  ╚═╝ ╚══════╝  ╚═════╝ ╚═╝ ╚═╝  ╚═════╝  ╚═╝     ╚═╝
 `;
 
+  const baseChar = "█";
+
   // replacement characters
   const chars = "@%&#$*+=-:.!0123456789";
 
@@ -62,7 +64,7 @@ import Layout from "../layouts/Layout.astro";
     charsArray.forEach((span) => {
       const char = span.textContent;
       if (direction) {
-        if (char === "█" && Math.random() < probability) {
+        if (char === baseChar && Math.random() < probability) {
           span.textContent = chars[Math.floor(Math.random() * chars.length)];
         }
       } else {
@@ -70,13 +72,16 @@ import Layout from "../layouts/Layout.astro";
           if (/\d/.test(char)) {
             counterMap.delete(span);
           }
-          span.textContent = "█";
+          span.textContent = baseChar;
         }
       }
     });
 
-    // if all █ are replaced, switch to backward
-    if (direction && charsArray.every((span) => span.textContent !== "█")) {
+    // if all baseChar are replaced, switch to backward
+    if (
+      direction &&
+      charsArray.every((span) => span.textContent !== baseChar)
+    ) {
       direction = false;
     }
     // if all chars are replaced back, switch to forward
