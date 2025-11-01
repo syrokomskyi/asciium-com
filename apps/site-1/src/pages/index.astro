@@ -28,6 +28,9 @@ import Layout from "../layouts/Layout.astro";
   // replacement characters
   const chars = "@%&#$*+=-:.!0123456789";
 
+  // how often to replace
+  const probability = 0.06;
+
   // true: replace █ with chars, false: replace chars with █
   let direction = true;
 
@@ -57,7 +60,7 @@ import Layout from "../layouts/Layout.astro";
     charsArray.forEach((span) => {
       const char = span.textContent;
       if (direction) {
-        if (char === "█" && Math.random() < 0.06) {
+        if (char === "█" && Math.random() < probability) {
           const newChar = chars[Math.floor(Math.random() * chars.length)];
           if (/\d/.test(newChar)) {
             span.textContent = "0";
@@ -73,7 +76,7 @@ import Layout from "../layouts/Layout.astro";
           }
         }
       } else {
-        if (chars.includes(char) && Math.random() < 0.06) {
+        if (chars.includes(char) && Math.random() < probability) {
           span.textContent = "█";
         }
       }
