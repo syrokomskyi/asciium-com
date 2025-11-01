@@ -36,6 +36,8 @@ import Layout from "../layouts/Layout.astro";
 
   let charsArray: HTMLSpanElement[] = [];
 
+  const counterMap = new Map<HTMLSpanElement, CountUp>();
+
   function init() {
     if (!container) {
       return;
@@ -61,22 +63,13 @@ import Layout from "../layouts/Layout.astro";
       const char = span.textContent;
       if (direction) {
         if (char === "█" && Math.random() < probability) {
-          const newChar = chars[Math.floor(Math.random() * chars.length)];
-          if (/\d/.test(newChar)) {
-            span.textContent = "0";
-            new CountUp(span, parseInt(newChar), {
-              duration: 2.4,
-              enableScrollSpy: true,
-              scrollSpyOnce: true,
-              scrollSpyDelay: 1.2,
-              useEasing: true,
-            });
-          } else {
-            span.textContent = newChar;
-          }
+          span.textContent = chars[Math.floor(Math.random() * chars.length)];
         }
       } else {
         if (chars.includes(char) && Math.random() < probability) {
+          if (/\d/.test(char)) {
+            counterMap.delete(span);
+          }
           span.textContent = "█";
         }
       }
@@ -96,4 +89,26 @@ import Layout from "../layouts/Layout.astro";
   }
 
   setInterval(scrambleText, 600);
+
+  setInterval(() => {
+    charsArray.forEach((span) => {
+      const char = span.textContent;
+      if (/\d/.test(char)) {
+        if (!counterMap.has(span)) {
+          counterMap.set(
+            span,
+            new CountUp(span, parseInt(char), {
+              duration: Math.random() * 2.4 + 1.2,
+              enableScrollSpy: true,
+              scrollSpyOnce: true,
+              scrollSpyDelay: Math.random() * 1.8 + 0.6,
+              useEasing: true,
+            })
+          );
+        }
+        const newDigit = Math.floor(Math.random() * 10);
+        counterMap.get(span)!.update(newDigit);
+      }
+    });
+  }, 6000);
 </script>
