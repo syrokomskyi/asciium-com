@@ -31,34 +31,43 @@ import Layout from "../layouts/Layout.astro";
   // true: replace █ with chars, false: replace chars with █
   let direction = true;
 
-  let charsArray = [];
+  let charsArray: HTMLSpanElement[] = [];
 
   function init() {
+    if (!container) {
+      return;
+    }
+
     const lines = text.split("\n");
     lines.forEach((line) => {
-      const lineDiv = document.createElement("div");
-      lineDiv.style.whiteSpace = "pre";
+      const linePre = document.createElement("pre");
       line.split("").forEach((char) => {
         const span = document.createElement("span");
         span.textContent = char;
-        lineDiv.appendChild(span);
+        linePre.appendChild(span);
         charsArray.push(span);
       });
-      container.appendChild(lineDiv);
+      container.appendChild(linePre);
     });
   }
 
   init();
 
   function scrambleText() {
-    charsArray.forEach((span, index) => {
+    charsArray.forEach((span) => {
       const char = span.textContent;
       if (direction) {
         if (char === "█" && Math.random() < 0.06) {
           const newChar = chars[Math.floor(Math.random() * chars.length)];
           if (/\d/.test(newChar)) {
             span.textContent = "0";
-            new CountUp(span, parseInt(newChar), { duration: 0.5 }).start();
+            new CountUp(span, parseInt(newChar), {
+              duration: 2.4,
+              enableScrollSpy: true,
+              scrollSpyOnce: true,
+              scrollSpyDelay: 1.2,
+              useEasing: true,
+            });
           } else {
             span.textContent = newChar;
           }
