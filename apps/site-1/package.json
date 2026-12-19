@@ -7,6 +7,7 @@
     "start": "astro dev",
     "build": "astro build",
     "check": "tsc --noEmit --runExternalCode",
+    "deploy": "astro build && wrangler deploy",
     "preview": "astro preview",
     "astro": "astro",
     "size": "powershell -Command \" '{0:N2} MB' -f ((Get-ChildItem .\\dist -Recurse | Measure-Object -Property Length -Sum).Sum / 1MB) \""
@@ -23,6 +24,7 @@
     "sharp": "^0.35.6",
     "tailwindcss": "^4.3.5",
     "tsx": "^4.23.16",
-    "typescript": "^7.1.2"
+    "typescript": "^7.1.2",
+    "wrangler": "4.173.1"
   }
 }
