@@ -14,25 +14,25 @@ const asciiText = asciiLines.join("\n");
 const miniExhibits = [
   {
     id: "a",
-    label: "Artifact R-07 / signal rocket",
+    label: "exhibit r-07 / a small rocket",
     art: ["    ^", "   / \\", "  |*_*|", "  |   |", " /_____\\", "    V"].join(
       "\n",
     ),
   },
   {
     id: "b",
-    label: "Artifact T-13 / relay tower",
+    label: "exhibit t-13 / a tin tower",
     art: ["   []", "  /||\\", " /||||\\", "   ||", "  _||_"].join("\n"),
   },
   {
     id: "c",
-    label: "Artifact G-21 / glyph fossil",
+    label: "exhibit g-21 / a glyph fossil",
     art: ["#####", "# # #", "#####", "  #", " ###"].join("\n"),
   },
 ];
 ---
 
-<Layout title="ASCIIum — Living ASCII Exhibit">
+<Layout title="ASCIIum — A Small Museum of ASCII Art">
   <main id="exhibit-main" class="exhibit-main">
     <canvas id="ascii-ambient" class="ascii-ambient" aria-hidden="true"
     ></canvas>
@@ -55,32 +55,32 @@ const miniExhibits = [
       aria-labelledby="ascii-title"
     >
       <h1 id="ascii-title" class="sr-only">
-        ASCIIum — a living museum exhibit made from ASCII glyphs
+        ASCIIum — a small museum of ASCII art, glowing softly by lamplight
       </h1>
 
       <div id="boot-panel" class="boot-panel" aria-hidden="true">
-        <div class="boot-title">ASCIIUM.EXE</div>
+        <div class="boot-title">The caretaker</div>
         <ol class="boot-lines">
           <li class="boot-line" data-boot-line>
-            initializing phosphor grid
+            striking a match
           </li>
           <li class="boot-line" data-boot-line>
-            mounting exhibit №001
+            lighting the lamps
           </li>
           <li class="boot-line" data-boot-line>
-            synchronizing glyph field
+            dusting exhibit №001
           </li>
           <li class="boot-line" data-boot-line>
-            signal stable
+            welcome in
           </li>
         </ol>
       </div>
 
       <div class="exhibit-frame">
         <div class="frame-header">
-          <span>Terminal Museum</span>
+          <span>The ASCIIum</span>
           <span class="frame-header-rule" aria-hidden="true"></span>
-          <span>Hall 01 / Permanent collection</span>
+          <span>Hall one · by lamplight</span>
         </div>
 
         <div class="ascii-window">
@@ -105,43 +105,43 @@ const miniExhibits = [
           </div>
           <div class="plaque-item">
             <span class="plaque-label">State</span>
-            <span id="exhibit-state" class="plaque-value">booting</span>
+            <span id="exhibit-state" class="plaque-value">warming up</span>
             <span class="status-cursor" aria-hidden="true"></span>
           </div>
           <div class="plaque-item">
-            <span class="plaque-label">Theme</span>
-            <span data-theme-name class="plaque-value">phosphor</span>
+            <span class="plaque-label">Light</span>
+            <span data-theme-name class="plaque-value">lamp</span>
           </div>
         </div>
 
         <div class="control-strip">
-          <div class="theme-options" role="group" aria-label="Color theme">
+          <div class="theme-options" role="group" aria-label="Lamp light">
             <button
               type="button"
               class="theme-option"
-              data-theme-option="phosphor"
-              aria-pressed="true">1 phosphor</button
+              data-theme-option="lamp"
+              aria-pressed="true">1 lamp</button
             >
             <button
               type="button"
               class="theme-option"
-              data-theme-option="amber"
-              aria-pressed="false">2 amber</button
+              data-theme-option="candle"
+              aria-pressed="false">2 candle</button
             >
             <button
               type="button"
               class="theme-option"
-              data-theme-option="cyan"
-              aria-pressed="false">3 cyan</button
+              data-theme-option="sepia"
+              aria-pressed="false">3 sepia</button
             >
             <button
               type="button"
               class="theme-option"
-              data-theme-option="ghost"
-              aria-pressed="false">4 ghost</button
+              data-theme-option="hearth"
+              aria-pressed="false">4 hearth</button
             >
           </div>
-          <span class="interaction-hint">click / tap or [p]: pulse</span>
+          <span class="interaction-hint">click / tap or [p]: a warm pulse</span>
           <button
             id="motion-toggle"
             type="button"

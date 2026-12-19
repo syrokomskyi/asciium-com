@@ -8,16 +8,16 @@ export interface Props {
 
 const { title } = Astro.props;
 const description =
-  "ASCIIum — a living terminal-museum exhibit made from animated glyphs.";
+  "ASCIIum — a small cozy museum of ASCII art, lit by warm lamps.";
 ---
 
 <!doctype html>
-<html lang="en" data-theme="phosphor">
+<html lang="en" data-theme="lamp">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#020604" />
+    <meta name="theme-color" content="#0d0803" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
@@ -26,7 +26,7 @@ const description =
     <script is:inline>
       try {
         const theme = window.localStorage.getItem("asciium.theme");
-        if (["phosphor", "amber", "cyan", "ghost"].includes(theme)) {
+        if (["lamp", "candle", "sepia", "hearth"].includes(theme)) {
           document.documentElement.dataset.theme = theme;
         }
       } catch {}
@@ -39,9 +39,7 @@ const description =
       <slot />
       <Footer startCopyrightYear={2025} hasBackground={false} />
     </div>
-    <div class="crt-sweep" aria-hidden="true"></div>
-    <div class="crt-vignette" aria-hidden="true"></div>
-    <div class="crt-scanlines" aria-hidden="true"></div>
-    <div class="crt-flicker" aria-hidden="true"></div>
+    <div class="room-lamp-glow" aria-hidden="true"></div>
+    <div class="room-vignette" aria-hidden="true"></div>
   </body>
 </html>
