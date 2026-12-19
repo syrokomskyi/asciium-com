@@ -11,19 +11,20 @@ jobs:
       contents: read
       pages: write
       id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
-          version: latest
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
+          node-version: "24.14.0"
           cache: "pnpm"
       - run: pnpm install --frozen-lockfile
-      - run: cd apps/site-1 && pnpm install --frozen-lockfile
-      - run: cd apps/site-1 && pnpm build
-      - uses: actions/upload-pages-artifact@v3
+      - run: pnpm --filter site-1 build
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/site-1/dist
-      - uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v5

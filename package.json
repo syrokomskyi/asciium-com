@@ -4,6 +4,7 @@
   "description": "Museum of ASCII art.",
   "type": "module",
   "private": true,
+  "packageManager": "pnpm@10.33.0",
   "scripts": {
     "lint": "cls && pnpm exec biome lint --write .",
     "format": "cls && pnpm exec biome format --write .",
@@ -12,7 +13,12 @@
     "upgrade-packages:check": "pnpm outdated -r"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.3.2",
-    "turbo": "^2.5.8"
+    "@biomejs/biome": "2.6.11",
+    "turbo": "^2.11.17"
+  },
+  "pnpm": {
+    "overrides": {
+      "css-what": "8.1.0"
+    }
   }
 }
