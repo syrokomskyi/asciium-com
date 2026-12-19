@@ -3,17 +3,13 @@ const { startCopyrightYear, hasBackground } = Astro.props;
 ---
 
 <footer
-  class={`text-white py-4 mt-8 ${hasBackground ? "bg-white/10 backdrop-blur-md" : ""}`}
+  class={`site-footer ${hasBackground ? "bg-white/10 backdrop-blur-md" : ""}`}
 >
   <div class="container mx-auto px-4 text-center">
-    <p>
+    <p class="m-0">
       <span class="heartbeat">©</span>
       <span id="copyright-year">{startCopyrightYear}</span> |
-      <a
-        href="https://syrokomskyi.com"
-        class="hover:text-gray-300 transition-colors"
-        target="_blank"
-      >
+      <a href="https://syrokomskyi.com" target="_blank">
         syrokomskyi<span class="heartbeat">.</span>com
       </a>
     </p>

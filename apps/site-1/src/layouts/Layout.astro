@@ -7,22 +7,41 @@ export interface Props {
 }
 
 const { title } = Astro.props;
+const description =
+  "ASCIIum — a living terminal-museum exhibit made from animated glyphs.";
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="phosphor">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#020604" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      try {
+        const theme = window.localStorage.getItem("asciium.theme");
+        if (["phosphor", "amber", "cyan", "ghost"].includes(theme)) {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {}
+    </script>
     <title>{title}</title>
   </head>
 
-  <body class="bg-gray-900 text-white min-h-screen flex flex-col">
-    <div class="flex flex-col grow relative z-20">
+  <body>
+    <div class="site-shell">
       <slot />
+      <Footer startCopyrightYear={2025} hasBackground={false} />
     </div>
-    <Footer startCopyrightYear={2025} hasBackground={false} />
+    <div class="crt-sweep" aria-hidden="true"></div>
+    <div class="crt-vignette" aria-hidden="true"></div>
+    <div class="crt-scanlines" aria-hidden="true"></div>
+    <div class="crt-flicker" aria-hidden="true"></div>
   </body>
 </html>

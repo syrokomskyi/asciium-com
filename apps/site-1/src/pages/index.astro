@@ -1,119 +1,157 @@
 ---
 import Layout from "../layouts/Layout.astro";
+
+const asciiLines = [
+  " █████╗  ███████╗  ██████╗ ██╗ ██╗ ██╗   ██╗ ███╗   ███╗",
+  "██╔══██╗ ██╔════╝ ██╔════╝ ██║ ██║ ██║   ██║ ████╗ ████║",
+  "███████║ ███████╗ ██║      ██║ ██║ ██║   ██║ ██╔████╔██║",
+  "██╔══██║ ╚════██║ ██║      ██║ ██║ ██║   ██║ ██║╚██╔╝██║",
+  "██║  ██║ ███████║ ╚██████╗ ██║ ██║ ╚██████╔╝ ██║ ╚═╝ ██║",
+  "╚═╝  ╚═╝ ╚══════╝  ╚═════╝ ╚═╝ ╚═╝  ╚═════╝  ╚═╝     ╚═╝",
+];
+const asciiText = asciiLines.join("\n");
+
+const miniExhibits = [
+  {
+    id: "a",
+    label: "Artifact R-07 / signal rocket",
+    art: ["    ^", "   / \\", "  |*_*|", "  |   |", " /_____\\", "    V"].join(
+      "\n",
+    ),
+  },
+  {
+    id: "b",
+    label: "Artifact T-13 / relay tower",
+    art: ["   []", "  /||\\", " /||||\\", "   ||", "  _||_"].join("\n"),
+  },
+  {
+    id: "c",
+    label: "Artifact G-21 / glyph fossil",
+    art: ["#####", "# # #", "#####", "  #", " ###"].join("\n"),
+  },
+];
 ---
 
-<Layout title="ASCIIum">
-  <main class="flex items-center justify-center grow">
-    <div
-      id="ascii-text"
-      class="heartbeat text-center font-mono leading-none text-xs"
+<Layout title="ASCIIum — Living ASCII Exhibit">
+  <main id="exhibit-main" class="exhibit-main">
+    <canvas id="ascii-ambient" class="ascii-ambient" aria-hidden="true"
+    ></canvas>
+
+    {
+      miniExhibits.map((exhibit) => (
+        <aside
+          class={`mini-exhibit mini-exhibit-${exhibit.id}`}
+          aria-hidden="true"
+        >
+          <span>{exhibit.label}</span>
+          <pre>{exhibit.art}</pre>
+        </aside>
+      ))
+    }
+
+    <section
+      id="exhibit-stage"
+      class="exhibit-stage"
+      aria-labelledby="ascii-title"
     >
-    </div>
+      <h1 id="ascii-title" class="sr-only">
+        ASCIIum — a living museum exhibit made from ASCII glyphs
+      </h1>
+
+      <div id="boot-panel" class="boot-panel" aria-hidden="true">
+        <div class="boot-title">ASCIIUM.EXE</div>
+        <ol class="boot-lines">
+          <li class="boot-line" data-boot-line>
+            initializing phosphor grid
+          </li>
+          <li class="boot-line" data-boot-line>
+            mounting exhibit №001
+          </li>
+          <li class="boot-line" data-boot-line>
+            synchronizing glyph field
+          </li>
+          <li class="boot-line" data-boot-line>
+            signal stable
+          </li>
+        </ol>
+      </div>
+
+      <div class="exhibit-frame">
+        <div class="frame-header">
+          <span>Terminal Museum</span>
+          <span class="frame-header-rule" aria-hidden="true"></span>
+          <span>Hall 01 / Permanent collection</span>
+        </div>
+
+        <div class="ascii-window">
+          <div
+            id="ascii-text"
+            class="ascii-logo"
+            role="img"
+            aria-label="ASCIIum logo rendered as animated ASCII art"
+          >
+            <pre class="ascii-static" aria-hidden="true">{asciiText}</pre>
+          </div>
+        </div>
+
+        <div class="museum-plaque" aria-label="Exhibit information">
+          <div class="plaque-item">
+            <span class="plaque-label">Exhibit</span>
+            <span class="plaque-value">№001</span>
+          </div>
+          <div class="plaque-item">
+            <span class="plaque-label">Glyphs</span>
+            <span id="glyph-count" class="plaque-value">0</span>
+          </div>
+          <div class="plaque-item">
+            <span class="plaque-label">State</span>
+            <span id="exhibit-state" class="plaque-value">booting</span>
+            <span class="status-cursor" aria-hidden="true"></span>
+          </div>
+          <div class="plaque-item">
+            <span class="plaque-label">Theme</span>
+            <span data-theme-name class="plaque-value">phosphor</span>
+          </div>
+        </div>
+
+        <div class="control-strip">
+          <div class="theme-options" role="group" aria-label="Color theme">
+            <button
+              type="button"
+              class="theme-option"
+              data-theme-option="phosphor"
+              aria-pressed="true">1 phosphor</button
+            >
+            <button
+              type="button"
+              class="theme-option"
+              data-theme-option="amber"
+              aria-pressed="false">2 amber</button
+            >
+            <button
+              type="button"
+              class="theme-option"
+              data-theme-option="cyan"
+              aria-pressed="false">3 cyan</button
+            >
+            <button
+              type="button"
+              class="theme-option"
+              data-theme-option="ghost"
+              aria-pressed="false">4 ghost</button
+            >
+          </div>
+          <span class="interaction-hint">click / tap or [p]: pulse</span>
+          <button
+            id="motion-toggle"
+            type="button"
+            class="motion-toggle"
+            aria-pressed="false">pause motion</button
+          >
+        </div>
+      </div>
+    </section>
   </main>
 </Layout>
 
-<script>
-  import { CountUp } from "countup.js";
-
-  const container = document.getElementById("ascii-text");
-  const text = `
- █████╗  ███████╗  ██████╗ ██╗ ██╗ ██╗   ██╗ ███╗   ███╗
-██╔══██╗ ██╔════╝ ██╔════╝ ██║ ██║ ██║   ██║ ████╗ ████║
-███████║ ███████╗ ██║      ██║ ██║ ██║   ██║ ██╔████╔██║
-██╔══██║ ╚════██║ ██║      ██║ ██║ ██║   ██║ ██║╚██╔╝██║
-██║  ██║ ███████║ ╚██████╗ ██║ ██║ ╚██████╔╝ ██║ ╚═╝ ██║
-╚═╝  ╚═╝ ╚══════╝  ╚═════╝ ╚═╝ ╚═╝  ╚═════╝  ╚═╝     ╚═╝
-`;
-
-  const baseChar = "█";
-
-  // replacement characters
-  const chars = "@%&#$*+=-:.!0123456789";
-
-  // how often to replace
-  const probability = 0.06;
-
-  // true: replace █ with chars, false: replace chars with █
-  let direction = true;
-
-  let charsArray: HTMLSpanElement[] = [];
-
-  const counterMap = new Map<HTMLSpanElement, CountUp>();
-
-  function init() {
-    if (!container) {
-      return;
-    }
-
-    const lines = text.split("\n");
-    lines.forEach((line) => {
-      const linePre = document.createElement("pre");
-      line.split("").forEach((char) => {
-        const span = document.createElement("span");
-        span.textContent = char;
-        linePre.appendChild(span);
-        charsArray.push(span);
-      });
-      container.appendChild(linePre);
-    });
-  }
-
-  init();
-
-  function scrambleText() {
-    charsArray.forEach((span) => {
-      const char = span.textContent;
-      if (direction) {
-        if (char === baseChar && Math.random() < probability) {
-          span.textContent = chars[Math.floor(Math.random() * chars.length)];
-        }
-      } else {
-        if (chars.includes(char) && Math.random() < probability) {
-          if (/\d/.test(char)) {
-            counterMap.delete(span);
-          }
-          span.textContent = baseChar;
-        }
-      }
-    });
-
-    // if all baseChar are replaced, switch to backward
-    if (
-      direction &&
-      charsArray.every((span) => span.textContent !== baseChar)
-    ) {
-      direction = false;
-    }
-    // if all chars are replaced back, switch to forward
-    else if (
-      !direction &&
-      charsArray.every((span) => !chars.split("").includes(span.textContent))
-    ) {
-      direction = true;
-    }
-  }
-
-  setInterval(scrambleText, 600);
-
-  setInterval(() => {
-    charsArray.forEach((span) => {
-      const char = span.textContent;
-      if (/\d/.test(char)) {
-        if (!counterMap.has(span)) {
-          counterMap.set(
-            span,
-            new CountUp(span, parseInt(char), {
-              duration: Math.random() * 2.4 + 1.2,
-              enableScrollSpy: true,
-              scrollSpyOnce: true,
-              scrollSpyDelay: Math.random() * 1.8 + 0.6,
-              useEasing: true,
-            })
-          );
-        }
-        const newDigit = Math.floor(Math.random() * 10);
-        counterMap.get(span)!.update(newDigit);
-      }
-    });
-  }, 6000);
-</script>
+<script src="../scripts/ascii-exhibit.ts"></script>

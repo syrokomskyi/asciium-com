@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+const missingArt = [
+  "█   █  ███  █   █",
+  "█   █ █   █ █   █",
+  "█████ █   █ █████",
+  "    █ █   █     █",
+  "    █  ███      █",
+].join("\n");
+---
+
+<Layout title="404 — ASCIIum Exhibit Not Found">
+  <main class="missing-main">
+    <section class="missing-panel" aria-labelledby="missing-title">
+      <p class="missing-kicker">Terminal Museum / Lost Hall</p>
+      <pre class="missing-art" aria-hidden="true">{missingArt}</pre>
+      <h1 id="missing-title">Exhibit not found</h1>
+      <p class="missing-copy">
+        The requested artifact is not cataloged in this hall.
+      </p>
+      <a class="missing-link" href="/">Return to exhibit №001</a>
+    </section>
+  </main>
+</Layout>
